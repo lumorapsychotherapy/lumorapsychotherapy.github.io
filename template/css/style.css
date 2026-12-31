@@ -487,3 +487,29 @@ button:focus-visible {
     padding: 2.5rem 1.5rem;
   }
 }
+
+
+/* Approach flower — replaces the grey image placeholder */
+.approach-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  background: var(--color-page);
+}
+
+.approach-flower {
+  width: min(60%, 16rem);
+  height: auto;
+  color: var(--color-heading); /* Petal colour: dark plum */
+}
+
+@media (max-width: 800px) {
+  .approach-art {
+    padding: 2rem;
+  }
+
+  .approach-flower {
+    width: min(45%, 12rem);
+  }
+}
