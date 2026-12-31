@@ -41,6 +41,11 @@
   --content-width: 72rem;
   --reading-width: 46rem;
   --radius-rounded: 20px;
+
+   /* Mental health challenges section */
+   --color-challenges-bg: #272721;
+   --color-challenges-text: #FFF6E9;
+
 }
 
 /* ---------- Base ---------- */
@@ -300,10 +305,16 @@ button:focus-visible {
 /* ---------- Challenges list ---------- */
 
 .challenges {
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  background: var(--color-challenges-bg);
+  color: var(--color-challenges-text);
+  border-top: 0;
+  border-bottom: 0;
 }
+
+.challenges h2 {
+  color: var(--color-challenges-text);
+}
+
 
 .two-column-list {
   display: grid;
