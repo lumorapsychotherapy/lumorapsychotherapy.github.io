@@ -1,431 +1,83 @@
 /* =========================================================
-   COLOUR PALETTE
-   Change these values to recolour the entire template.
+   TEST PALETTE AND SECTION COLOURS
+   Appended here so these values override the earlier palette.
    ========================================================= */
 :root {
-  /* Main page background — pink */
-  --color-page: #E68586;
+  /* Main background: white */
+  --color-page: #FFFFFF;
 
-  /* Body text — dark plum */
+  /* Body text and headings: dark plum */
   --color-text: #352A33;
-
-  /* Headings and logo — dark plum */
   --color-heading: #352A33;
 
-  /* Buttons, bullets, and highlights — yellow */
+  /* Buttons and small accents: yellow */
   --color-accent: #E9F586;
-
-  /* Text on yellow buttons — dark plum */
   --color-on-accent: #352A33;
 
-  /* Secondary text — dark plum */
-  --color-muted: #352A33;
+  /* Secondary text */
+  --color-muted: #5B4B57;
 
-  /* Secondary sections and hero text panel — warm cream */
-  --color-surface: #FFF6E9;
-  --color-hero-panel: #FFF6E9;
-
-  /* Borders and decorative accents — muted sage */
+  /* Decorative borders */
   --color-border: #7D8B6F;
 
-  /* Footer — dark plum with cream text */
+  /* Hero text panel: yellow */
+  --color-hero-panel: #E9F586;
+
+  /* Separate service-panel colours */
+  --color-service-individual: #FFF6E9; /* Cream */
+  --color-service-couples: #E68586;    /* Pink */
+
+  /* Footer: dark plum with cream text */
   --color-footer: #352A33;
   --color-footer-text: #FFF6E9;
 
-  /* Image placeholders remain grey */
+  /* Grey image placeholders */
   --color-placeholder: #D9D9D9;
   --color-placeholder-text: #352A33;
-
-  /* Typography */
-  --font-heading: Georgia, "Times New Roman", serif;
-  --font-body: Arial, Helvetica, sans-serif;
-
-  /* Layout measurements */
-  --content-width: 72rem;
-  --reading-width: 46rem;
 }
 
-
-/* ---------- Base ---------- */
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background: var(--color-page);
-  color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.75;
-}
-
-h1,
-h2,
-h3 {
-  margin: 0 0 1.25rem;
-  color: var(--color-heading);
-  font-family: var(--font-heading);
-  font-weight: 400;
-  line-height: 1.15;
-}
-
-h1 {
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-}
-
-h2 {
-  font-size: clamp(2rem, 3.5vw, 3rem);
-}
-
-h3 {
-  font-size: 1.5rem;
-}
-
-p {
-  margin: 0 0 1.25rem;
-}
-
-a {
-  color: var(--color-heading);
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 4px;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* ---------- Header ---------- */
-
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 1rem 5vw;
-  background: var(--color-page);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.logo {
-  color: var(--color-heading);
-  font-family: var(--font-heading);
-  font-size: 1.6rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.button {
-  display: inline-block;
-  padding: 0.8rem 1.25rem;
-  background: var(--color-accent);
-  border: 1px solid var(--color-accent);
-  color: var(--color-on-accent);
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.4;
-  text-align: center;
-  text-decoration: none;
-}
-
-.button:hover {
-  opacity: 0.85;
-}
-
-/* ---------- Image placeholders ---------- */
-
-.image-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  background: var(--color-placeholder);
-  border: 1px solid var(--color-border);
-  color: var(--color-placeholder-text);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-/* ---------- Hero ---------- */
-
-.hero {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
-  grid-template-rows: 1fr;
-  min-height: 38rem;
-  overflow: hidden;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.hero-image {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  width: 100%;
-  height: 100%;
-  min-height: 38rem;
-  border: 0;
-}
-
+/* Yellow panel beside the hero image */
 .hero-content {
-  z-index: 1;
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
-  justify-self: end;
-  width: min(90%, 33rem);
-  margin: 3rem 5vw 3rem 0;
-  padding: clamp(1.5rem, 4vw, 3rem);
   background: var(--color-hero-panel);
+  color: var(--color-text);
 }
 
-.hero-content p:last-child {
-  margin-bottom: 0;
+.hero-content h1 {
+  color: var(--color-heading);
 }
 
-/* ---------- Shared sections ---------- */
-
-.section {
-  width: min(90%, var(--content-width));
-  margin-inline: auto;
-  padding-block: clamp(3.5rem, 7vw, 6rem);
+/* Make the two service areas full-width, separate colour panels */
+.services {
+  width: 100%;
+  max-width: none;
+  padding: 0;
 }
 
-.two-columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2rem, 5vw, 5rem);
+.services .two-columns {
+  gap: 0;
 }
 
 .service-card {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-border);
+  padding: clamp(2rem, 5vw, 5rem);
+  border-top: 0;
 }
 
-.service-image {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  margin-bottom: 1.75rem;
+.service-card:first-child {
+  background: var(--color-service-individual);
 }
 
-.text-link {
+.service-card:last-child {
+  background: var(--color-service-couples);
+}
+
+.service-card h3,
+.service-card p,
+.service-card a {
   color: var(--color-heading);
-  font-weight: 700;
-  text-underline-offset: 0.25em;
 }
 
-/* ---------- About ---------- */
-
-.split-layout {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(2.5rem, 7vw, 6rem);
-}
-
-.about-image {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-}
-
-.about-content {
-  max-width: 35rem;
-}
-
-/* ---------- Challenges list ---------- */
-
-.challenges {
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.two-column-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem 3rem;
-  margin: 2rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.two-column-list li {
-  position: relative;
-  padding-left: 1.25rem;
-}
-
-.two-column-list li::before {
-  position: absolute;
-  top: 0.75em;
-  left: 0;
-  width: 0.4rem;
-  height: 0.4rem;
-  background: var(--color-accent);
-  border-radius: 50%;
-  content: "";
-}
-
-/* ---------- Approach ---------- */
-
+/* Return to white after the two coloured service panels */
+.challenges,
 .approach {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.approach-image {
-  width: 100%;
-  height: 100%;
-  min-height: 30rem;
-  border: 0;
-}
-
-.approach-content {
-  align-self: center;
-  max-width: var(--reading-width);
-}
-
-/* ---------- Sessions list ---------- */
-
-.numbered-list {
-  max-width: var(--reading-width);
-  margin: 2rem auto 0;
-  padding-left: 1.5rem;
-}
-
-.numbered-list li {
-  margin-bottom: 1rem;
-  padding-left: 0.5rem;
-}
-
-.numbered-list li::marker {
-  color: var(--color-accent);
-  font-weight: 700;
-}
-
-/* ---------- Contact ---------- */
-
-.contact {
-  border-top: 1px solid var(--color-border);
-}
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: clamp(2rem, 6vw, 5rem);
-  margin-top: 2rem;
-}
-
-.contact address {
-  color: var(--color-muted);
-  font-style: normal;
-}
-
-.acknowledgement {
-  max-width: var(--reading-width);
-  margin: 3rem auto 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-border);
-  color: var(--color-muted);
-  font-size: 0.9rem;
-}
-
-/* ---------- Footer ---------- */
-
-.site-footer {
-  padding: 2rem 5vw;
-  background: var(--color-footer);
-  color: var(--color-footer-text);
-  font-size: 0.85rem;
-  text-align: center;
-}
-
-.site-footer p {
-  margin: 0;
-}
-
-/* ---------- Tablet and mobile ---------- */
-
-@media (max-width: 800px) {
-  .hero {
-    display: block;
-    min-height: 0;
-  }
-
-  .hero-image {
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 16 / 10;
-  }
-
-  .hero-content {
-    position: relative;
-    width: auto;
-    margin: -3rem 5vw 0;
-    padding: 2rem;
-  }
-
-  .two-columns,
-  .split-layout,
-  .approach,
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-image {
-    max-width: 32rem;
-  }
-
-  .approach-image {
-    min-height: 20rem;
-    aspect-ratio: 16 / 9;
-  }
-
-  .approach-content {
-    width: min(90%, var(--content-width));
-    margin-inline: auto;
-  }
-}
-
-@media (max-width: 520px) {
-  .site-header {
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-
-  .two-column-list {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-content {
-    margin: -2rem 1rem 0;
-    padding: 1.5rem;
-  }
+  background: var(--color-page);
 }
