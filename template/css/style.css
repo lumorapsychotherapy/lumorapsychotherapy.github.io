@@ -1,46 +1,34 @@
 /* =========================================================
-   COLOUR PALETTE
-   Change these values to recolour the template.
+   COLOURS, FONTS, AND LAYOUT SETTINGS
    ========================================================= */
 :root {
-  /* Main page background — white */
+  /* Page and text */
   --color-page: #FFFFFF;
-
-  /* Body text — dark plum */
   --color-text: #352A33;
-
-  /* Headings, logo, and links — dark plum */
   --color-heading: #352A33;
-
-  /* Buttons and small accents — yellow */
-  --color-accent: #E9F586;
-
-  /* Text displayed on yellow buttons — dark plum */
-  --color-on-accent: #352A33;
-
-  /* Secondary text */
   --color-muted: #5B4B57;
 
-  /* Secondary section backgrounds — white */
+  /* Buttons and small accents */
+  --color-accent: #E9F586;
+  --color-on-accent: #352A33;
+
+  /* Borders and secondary backgrounds */
+  --color-border: #7D8B6F;
   --color-surface: #FFFFFF;
 
-  /* Borders and decorative accents — muted sage */
-  --color-border: #7D8B6F;
-
-  /* Hero text panel — yellow */
+  /* Hero */
   --color-hero-panel: #E9F586;
+  --hero-height: 650px;
 
-  /* Individuals service panel — cream */
+  /* Service panels */
   --color-service-individual: #FFF6E9;
-
-  /* Couples service panel — pink */
   --color-service-couples: #E68586;
 
-  /* Footer — dark plum with cream text */
+  /* Footer */
   --color-footer: #352A33;
   --color-footer-text: #FFF6E9;
 
-  /* Grey image placeholders */
+  /* Image placeholders */
   --color-placeholder: #D9D9D9;
   --color-placeholder-text: #352A33;
 
@@ -48,9 +36,10 @@
   --font-heading: Georgia, "Times New Roman", serif;
   --font-body: Arial, Helvetica, sans-serif;
 
-  /* Layout measurements */
+  /* Layout */
   --content-width: 72rem;
   --reading-width: 46rem;
+  --radius-rounded: 20px;
 }
 
 /* ---------- Base ---------- */
@@ -143,6 +132,15 @@ button:focus-visible {
   text-decoration: none;
 }
 
+.site-header .button,
+.site-header .logo {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-rounded);
+}
+
+/* ---------- Buttons and links ---------- */
+
 .button {
   display: inline-block;
   padding: 0.8rem 1.25rem;
@@ -158,6 +156,12 @@ button:focus-visible {
 
 .button:hover {
   opacity: 0.85;
+}
+
+.text-link {
+  color: var(--color-heading);
+  font-weight: 700;
+  text-underline-offset: 0.25em;
 }
 
 /* ---------- Image placeholders ---------- */
@@ -178,45 +182,39 @@ button:focus-visible {
   text-transform: uppercase;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero: desktop ---------- */
 
 .hero {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
-  min-height: 38rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: var(--hero-height);
+  min-height: var(--hero-height);
   overflow: hidden;
   border-bottom: 1px solid var(--color-border);
 }
 
 .hero-image {
+  position: absolute;
+  inset: 0;
   display: block;
-  grid-column: 1 / -1;
-  grid-row: 1;
   width: 100%;
   height: 100%;
-  min-height: 38rem;
   object-fit: cover;
   object-position: center;
   border: 0;
 }
 
-
 .hero-content {
+  position: relative;
   z-index: 1;
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
-  justify-self: end;
   width: min(90%, 33rem);
-  margin: 3rem 5vw 3rem 0;
-  padding: clamp(1.5rem, 4vw, 3rem);
+  margin: 0 5vw 0 0;
+  padding: 2.5rem;
   background: var(--color-hero-panel);
   color: var(--color-text);
-}
-
-.hero-content h1 {
-  color: var(--color-heading);
+  border-radius: var(--radius-rounded);
 }
 
 .hero-content p:last-child {
@@ -237,12 +235,6 @@ button:focus-visible {
   gap: clamp(2rem, 5vw, 5rem);
 }
 
-.text-link {
-  color: var(--color-heading);
-  font-weight: 700;
-  text-underline-offset: 0.25em;
-}
-
 /* ---------- Service panels ---------- */
 
 .services {
@@ -257,7 +249,6 @@ button:focus-visible {
 
 .service-card {
   padding: clamp(2rem, 5vw, 5rem);
-  border-top: 0;
 }
 
 .service-card:first-child {
@@ -266,12 +257,6 @@ button:focus-visible {
 
 .service-card:last-child {
   background: var(--color-service-couples);
-}
-
-.service-card h3,
-.service-card p,
-.service-card a {
-  color: var(--color-heading);
 }
 
 .service-image {
@@ -418,17 +403,19 @@ button:focus-visible {
 @media (max-width: 800px) {
   .hero {
     display: block;
+    height: auto;
     min-height: 0;
   }
 
   .hero-image {
+    position: relative;
+    inset: auto;
     height: auto;
     min-height: 0;
     aspect-ratio: 16 / 10;
   }
 
   .hero-content {
-    position: relative;
     width: auto;
     margin: -3rem 5vw 0;
     padding: 2rem;
@@ -475,33 +462,3 @@ button:focus-visible {
     padding: 2.5rem 1.5rem;
   }
 }
-
-/* Hero height follows the yellow text block */
-@media (min-width: 801px) {
-  .hero {
-    position: relative;
-    display: flex;
-    align-items: center;       /* Vertically centres the yellow block */
-    justify-content: flex-end; /* Keeps the yellow block on the right */
-    height: 650px;
-    min-height: 650px;
-  }
-
-  .hero-image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    object-fit: cover;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 1;
-    width: min(90%, 33rem);
-    margin: 0 5vw 0 0;
-    padding: 2.5rem;
-  }
-}
-
