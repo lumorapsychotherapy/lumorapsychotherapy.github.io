@@ -3,44 +3,38 @@
    Change these values to recolour the entire template.
    ========================================================= */
 :root {
-  /* Main page background */
-  --color-page: #f7f5ef;
+  /* Main page background — pink */
+  --color-page: #E68586;
 
-  /* Ordinary paragraph and body text */
-  --color-text: #33414a;
+  /* Body text — dark plum */
+  --color-text: #352A33;
 
-  /* Headings, logo, and emphasized links */
-  --color-heading: #18344b;
+  /* Headings and logo — dark plum */
+  --color-heading: #352A33;
 
-  /* Buttons, bullets, and other accents */
-  --color-accent: #8fa398;
+  /* Buttons, bullets, and highlights — yellow */
+  --color-accent: #E9F586;
 
-  /* Text displayed on top of accent-coloured buttons */
-  --color-on-accent: #ffffff;
+  /* Text on yellow buttons — dark plum */
+  --color-on-accent: #352A33;
 
-  /* Secondary text, contact details, and acknowledgements */
-  --color-muted: #68747a;
+  /* Secondary text — dark plum */
+  --color-muted: #352A33;
 
-  /* Background for highlighted sections and content panels */
-  --color-surface: #edf1ec;
+  /* Secondary sections and hero text panel — warm cream */
+  --color-surface: #FFF6E9;
+  --color-hero-panel: #FFF6E9;
 
-  /* Thin borders and section dividers */
-  --color-border: #d7ded8;
+  /* Borders and decorative accents — muted sage */
+  --color-border: #7D8B6F;
 
-  /* Footer background */
-  --color-footer: #18344b;
+  /* Footer — dark plum with cream text */
+  --color-footer: #352A33;
+  --color-footer-text: #FFF6E9;
 
-  /* Footer text */
-  --color-footer-text: #f7f5ef;
-
-  /* Grey image-placeholder background */
-  --color-placeholder: #d9d9d9;
-
-  /* Text inside image placeholders */
-  --color-placeholder-text: #666666;
-
-  /* Solid panel behind the hero text */
-  --color-hero-panel: #f7f5ef;
+  /* Image placeholders remain grey */
+  --color-placeholder: #D9D9D9;
+  --color-placeholder-text: #352A33;
 
   /* Typography */
   --font-heading: Georgia, "Times New Roman", serif;
@@ -50,6 +44,7 @@
   --content-width: 72rem;
   --reading-width: 46rem;
 }
+
 
 /* ---------- Base ---------- */
 
